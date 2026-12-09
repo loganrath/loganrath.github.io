@@ -578,7 +578,7 @@ color: #262626;}
         </div>
         <div class="col-sm-4">
           <div class="input-group-button">
-            <input type="submit" class="button tiny go nomargin search-button" value="Search" /> <a href="https://suny-bro.primo.exlibrisgroup.com/discovery/search?vid=01SUNY_BRO:01SUNY_BRO&amp;lang=en&amp;sortby=rank&amp;mode=advanced" class="advanced-search">Advanced&#160;Search</a>
+            <input type="submit" class="button tiny go nomargin search-button" value="Search" /> <a id="advancedSearchLink" href="https://suny-bro.primo.exlibrisgroup.com/discovery/search?vid=01SUNY_BRO:01SUNY_BRO&amp;lang=en&amp;sortby=rank&amp;mode=advanced" class="advanced-search">Advanced&#160;Search</a>
           </div>
         </div>
       </div>
@@ -604,12 +604,16 @@ color: #262626;}
                         document.addEventListener("DOMContentLoaded", function() {
                                 var form = document.getElementById("libSearchForm");
                                 var vid = document.getElementById("primoVid");
+                                var advancedSearchLink = document.getElementById("advancedSearchLink");
                                 var ifaceRadios = document.getElementsByName("searchInterface");
                                 for (var i = 0; i < ifaceRadios.length; i++) {
                                         ifaceRadios[i].addEventListener("change", function() {
                                                 var nde = this.value === "nde";
                                                 form.action = nde ? "https://suny-bro.primo.exlibrisgroup.com/nde/search" : "https://suny-bro.primo.exlibrisgroup.com/discovery/search";
                                                 vid.value = nde ? "01SUNY_BRO:NDE" : "01SUNY_BRO:01SUNY_BRO";
+                                                advancedSearchLink.href = nde
+                                                        ? "https://suny-bro.primo.exlibrisgroup.com/nde/search?vid=01SUNY_BRO:NDE&lang=en&sortby=rank&mode=advanced"
+                                                        : "https://suny-bro.primo.exlibrisgroup.com/discovery/search?vid=01SUNY_BRO:01SUNY_BRO&lang=en&sortby=rank&mode=advanced";
                                                 if (document.querySelector('input[name="searchOptionsRadio"]:checked').value === "prart10") {
                                                         setFacets();
                                                 }
